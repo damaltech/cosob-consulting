@@ -38,6 +38,18 @@ npm run build
 npm run preview
 ```
 
+## Git on Windows (`Recv failure: Connection was reset`)
+
+If `git fetch` / `git push` to GitHub fails with **connection reset** over HTTPS (common with HTTP/2 + some networks), configure **Git for this repo only**:
+
+```powershell
+git config --local http.version HTTP/1.1
+git config --local http.postBuffer 524288000
+```
+
+If problems persist, switch the remote to **SSH** (requires a [GitHub SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)):  
+`git remote set-url origin git@github.com:damaltech/cosob-consulting.git`.
+
 ## Official copy source
 
 Marketing copy is distilled from **`COSOB CONSULTING_PROFILE_V1.docx`** (vision, mission, strategic objectives, service portfolio, consulting model, market gaps/partner ecosystem, geography, governance, contact block). Replace the **phone** placeholder (+252 XXX…) when confirmed.
